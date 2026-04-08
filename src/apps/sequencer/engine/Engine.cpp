@@ -140,7 +140,7 @@ void Engine::update() {
             auto &trackEngine = _trackEngines[trackIndex];
             uint32_t result = trackEngine->tick(tick);
             // update track outputs and routings if tick results in updating the track's CV output
-            if (result &= TrackEngine::TickResult::CvUpdate && _trackUpdateReducers[trackIndex].update()) {
+            if ((result & TrackEngine::TickResult::CvUpdate) && _trackUpdateReducers[trackIndex].update()) {
                 trackEngine->update(0.f);
                 updateTrackOutputs();
                 updateOverrides();
