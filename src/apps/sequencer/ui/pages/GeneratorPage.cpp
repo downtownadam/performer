@@ -5,6 +5,7 @@
 #include "engine/generators/Generator.h"
 #include "engine/generators/EuclideanGenerator.h"
 #include "engine/generators/RandomGenerator.h"
+#include "engine/generators/TonnetzGenerator.h"
 
 enum class ContextAction {
     Init,
@@ -78,6 +79,9 @@ void GeneratorPage::draw(Canvas &canvas) {
         break;
     case Generator::Mode::Random:
         drawRandomGenerator(canvas, *static_cast<const RandomGenerator *>(_generator));
+        break;
+    case Generator::Mode::Tonnetz:
+        drawTonnetzGenerator(canvas, *static_cast<const TonnetzGenerator *>(_generator));
         break;
     case Generator::Mode::Last:
         break;
@@ -214,6 +218,66 @@ void GeneratorPage::drawRandomGenerator(Canvas &canvas, const RandomGenerator &g
         // canvas.fillRect(x + 1, y + 1 + h - h2 , stepWidth - 2, h2);
         x += stepWidth;
     }
+}
+
+void GeneratorPage::drawTonnetzGenerator(Canvas &canvas, const TonnetzGenerator &generator) const {
+    const auto &steps = generator.stepData();
+    int length = generator.stepCount();
+    if (length <= 0) length = CONFIG_STEP_COUNT;
+
+    int minNote = 127, maxNote = -127;
+    for (int i = 0; i < length; ++i) {
+        if (steps[i].note < minNote) minNote = steps[i].note;
+        if (steps[i].note > maxNote) maxNote = steps[i].note;
+    }
+    if (minNote == maxNote) {
+        minNote -= 6;
+        maxNote += 6;
+    }
+    int noteRange = maxNote - minNote;
+
+    int stepWidth = Width / length;
+    int areaHeight = 20;
+    int baseX = (Width - length * stepWidth) / 2;
+    int y = 14;
+
+    int prevNoteY = -1;
+    for (int i = 0; i < length; ++i) {
+        int x = baseX + i * stepWidth;
+        int noteY = y + areaHeight - 2 - ((steps[i].note - minNote) * (areaHeight - 4)) / noteRange;
+
+        if (steps[i].gate) {
+            canvas.setColor(0xf);
+            canvas.fillRect(x + 1, noteY - 1, stepWidth - 2, 3);
+        } else {
+            canvas.setColor(0x4);
+            canvas.point(x + stepWidth / 2, noteY);
+        }
+
+        if (steps[i].slide) {
+            canvas.setColor(0x7);
+            canvas.hline(x, y + 1, stepWidth - 1);
+        }
+
+        if (prevNoteY >= 0 && steps[i].gate) {
+            canvas.setColor(0x5);
+            int midX = x;
+            int yFrom = prevNoteY;
+            int yTo = noteY;
+            if (yFrom != yTo) {
+                int yMin = yFrom < yTo ? yFrom : yTo;
+                int yMax = yFrom > yTo ? yFrom : yTo;
+                canvas.vline(midX, yMin, yMax - yMin + 1);
+            }
+        }
+
+        if (steps[i].gate) {
+            prevNoteY = noteY;
+        }
+    }
+
+    canvas.setColor(0x3);
+    canvas.drawRect(baseX, y, length * stepWidth, areaHeight);
 }
 
 void GeneratorPage::contextShow() {

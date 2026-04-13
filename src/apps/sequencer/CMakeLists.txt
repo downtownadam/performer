@@ -21,6 +21,7 @@ set(sources
     engine/generators/Generator.cpp
     engine/generators/RandomGenerator.cpp
     engine/generators/Rhythm.cpp
+    engine/generators/TonnetzGenerator.cpp
     # intro
     intro/Intro.cpp
     # model

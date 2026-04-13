@@ -5,6 +5,7 @@
 class Generator;
 class EuclideanGenerator;
 class RandomGenerator;
+class TonnetzGenerator;
 
 class GeneratorPage : public BasePage {
 public:
@@ -36,6 +37,7 @@ public:
 private:
     void drawEuclideanGenerator(Canvas &canvas, const EuclideanGenerator &generator) const;
     void drawRandomGenerator(Canvas &canvas, const RandomGenerator &generator) const;
+    void drawTonnetzGenerator(Canvas &canvas, const TonnetzGenerator &generator) const;
 
     Generator *_generator;
 
