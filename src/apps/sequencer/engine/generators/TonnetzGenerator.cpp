@@ -132,7 +132,7 @@ int TonnetzGenerator::semitoneToScaleDegree(int semitones, int notesPerOctave) {
 void TonnetzGenerator::update() {
     Random rng(_params.seed);
 
-    int length = _builder.length();
+    int length = CONFIG_STEP_COUNT;
     _stepCount = length;
     int npo = _builder.notesPerOctave();
 
@@ -310,8 +310,4 @@ void TonnetzGenerator::update() {
         prevNote = note;
     }
 
-    // Clear remaining steps
-    for (int i = length; i < CONFIG_STEP_COUNT; ++i) {
-        _stepData[i] = { 0, false, false };
-    }
 }
