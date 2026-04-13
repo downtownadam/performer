@@ -225,9 +225,7 @@ void TonnetzGenerator::update() {
                 else condition = 0;
             } else if (weight == 1) {
                 // 8th note off-beats: passing tones, more conditional
-                if (slideOn) {
-                    condition = 0;  // slides should always play for smooth lines
-                } else if (condRoll < 25) condition = 3;       // Pre
+                if (condRoll < 25) condition = 3;              // Pre
                 else if (condRoll < 50) condition = 7;         // 1:2
                 else if (condRoll < 65) condition = 12;        // 1:4
                 else if (condRoll < 80) condition = 1;         // Fill
