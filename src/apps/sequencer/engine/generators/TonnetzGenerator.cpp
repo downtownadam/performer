@@ -196,13 +196,9 @@ void TonnetzGenerator::update() {
         // Always consume RNG to keep sequence stable
         bool gate = (int)rng.nextRange(100) < _params.density;
 
-        // Slide on small intervals (1-2 scale degrees)
         bool slideOn = false;
         int dist = std::abs(note - prevNote);
         rng.next(); // consume RNG for stability
-        if (i > 0 && dist > 0 && dist <= 2) {
-            slideOn = true;
-        }
 
         // Assign condition based on metrical position and melodic role
         int condition = 0; // Off (always play)
