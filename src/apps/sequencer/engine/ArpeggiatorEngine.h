@@ -35,6 +35,7 @@ private:
     void addNote(int note);
     void removeNote(int note);
     int noteIndexFromOrder(int order);
+    void rebuildOrderIndex();
     void printNotes();
 
     void advanceStep();
@@ -56,6 +57,7 @@ private:
     };
 
     std::array<Note, MaxNotes> _notes;
+    std::array<int8_t, MaxNotes> _orderToIndex; // cached order-rank → note index mapping
     int8_t _noteCount;
     int8_t _noteHoldCount;
 

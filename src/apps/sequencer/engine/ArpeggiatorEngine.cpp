@@ -104,6 +104,7 @@ void ArpeggiatorEngine::addNote(int note) {
     }
     _notes[pos].note = note;
     _notes[pos].order = _noteOrder++;
+    rebuildOrderIndex();
 }
 
 void ArpeggiatorEngine::removeNote(int note) {
@@ -118,25 +119,30 @@ void ArpeggiatorEngine::removeNote(int note) {
             for (int j = i; j < _noteCount; ++j) {
                 _notes[j] = _notes[j + 1];
             }
+            rebuildOrderIndex();
             return;
         }
     }
 }
 
 int ArpeggiatorEngine::noteIndexFromOrder(int order) {
-    // search note index of note with given relative order
-    for (int noteIndex = 0; noteIndex < _noteCount; ++noteIndex) {
-        int currentOrder = 0;
-        for (int i = 0; i < _noteCount; ++i) {
-            if (_notes[i].order < _notes[noteIndex].order) {
-                ++currentOrder;
-            }
-        }
-        if (currentOrder == order) {
-            return noteIndex;
-        }
+    if (order >= 0 && order < _noteCount) {
+        return _orderToIndex[order];
     }
     return 0;
+}
+
+void ArpeggiatorEngine::rebuildOrderIndex() {
+    // build order-rank to note-index mapping (O(n^2) but only on note changes, not per tick)
+    for (int noteIndex = 0; noteIndex < _noteCount; ++noteIndex) {
+        int rank = 0;
+        for (int i = 0; i < _noteCount; ++i) {
+            if (_notes[i].order < _notes[noteIndex].order) {
+                ++rank;
+            }
+        }
+        _orderToIndex[rank] = noteIndex;
+    }
 }
 
 void ArpeggiatorEngine::printNotes() {

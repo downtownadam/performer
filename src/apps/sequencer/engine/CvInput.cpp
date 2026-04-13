@@ -11,6 +11,6 @@ void CvInput::init() {
 
 void CvInput::update() {
     for (int i = 0; i < Channels; ++i) {
-        _channels[i] = 5.f - _adc.channel(i) / 6553.5f;
+        _channels[i] = 5.f - _adc.channel(i) * (1.f / 6553.5f);
     }
 }

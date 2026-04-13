@@ -24,6 +24,28 @@ public:
     virtual void copyStep(int fromIndex, int toIndex) = 0;
 
     virtual void clearLayer() = 0;
+
+    // Direct step property access for multi-layer generators (e.g. TB-303)
+    virtual void setGate(int index, bool gate) {}
+    virtual void setSlide(int index, bool slide) {}
+    virtual void setNote(int index, int note) {}
+    virtual void setStepLength(int index, int length) {}
+    virtual void setGateProbability(int index, int prob) {}
+    virtual void setCondition(int index, int condition) {}
+
+    // Curve step property access for CV modulation generators
+    virtual void setShape(int index, int shape) {}
+    virtual void setShapeVariation(int index, int shape) {}
+    virtual void setShapeVariationProbability(int index, int prob) {}
+    virtual void setMin(int index, int min) {}
+    virtual void setMax(int index, int max) {}
+    virtual void setCurveGate(int index, int gate) {}
+
+    // Scale info for scale-aware generators
+    virtual int notesPerOctave() const { return 12; }
+
+    // Builder type detection
+    virtual bool isCurveBuilder() const { return false; }
 };
 
 template<typename T>
@@ -83,7 +105,7 @@ public:
         }
     }
 
-private:
+protected:
     T &_edit;
     T _original;
     typename T::Layer _layer;
@@ -91,5 +113,70 @@ private:
     int _default;;
 };
 
-typedef SequenceBuilderImpl<NoteSequence> NoteSequenceBuilder;
-typedef SequenceBuilderImpl<CurveSequence> CurveSequenceBuilder;
+class NoteSequenceBuilder : public SequenceBuilderImpl<NoteSequence> {
+public:
+    using SequenceBuilderImpl<NoteSequence>::SequenceBuilderImpl;
+
+    void setGate(int index, bool gate) override {
+        _edit.step(_edit.firstStep() + index).setGate(gate);
+    }
+
+    void setSlide(int index, bool slide) override {
+        _edit.step(_edit.firstStep() + index).setSlide(slide);
+    }
+
+    void setNote(int index, int note) override {
+        _edit.step(_edit.firstStep() + index).setNote(note);
+    }
+
+    void setStepLength(int index, int length) override {
+        _edit.step(_edit.firstStep() + index).setLength(length);
+    }
+
+    void setGateProbability(int index, int prob) override {
+        _edit.step(_edit.firstStep() + index).setGateProbability(prob);
+    }
+
+    void setCondition(int index, int condition) override {
+        _edit.step(_edit.firstStep() + index).setCondition(Types::Condition(condition));
+    }
+
+    int notesPerOctave() const override {
+        int scaleIndex = _edit.scale();
+        if (scaleIndex >= 0) {
+            return Scale::get(scaleIndex).notesPerOctave();
+        }
+        return 12; // default chromatic
+    }
+};
+
+class CurveSequenceBuilder : public SequenceBuilderImpl<CurveSequence> {
+public:
+    using SequenceBuilderImpl<CurveSequence>::SequenceBuilderImpl;
+
+    bool isCurveBuilder() const override { return true; }
+
+    void setShape(int index, int shape) override {
+        _edit.step(_edit.firstStep() + index).setShape(shape);
+    }
+
+    void setShapeVariation(int index, int shape) override {
+        _edit.step(_edit.firstStep() + index).setShapeVariation(shape);
+    }
+
+    void setShapeVariationProbability(int index, int prob) override {
+        _edit.step(_edit.firstStep() + index).setShapeVariationProbability(prob);
+    }
+
+    void setMin(int index, int min) override {
+        _edit.step(_edit.firstStep() + index).setMin(min);
+    }
+
+    void setMax(int index, int max) override {
+        _edit.step(_edit.firstStep() + index).setMax(max);
+    }
+
+    void setCurveGate(int index, int gate) override {
+        _edit.step(_edit.firstStep() + index).setGate(gate);
+    }
+};

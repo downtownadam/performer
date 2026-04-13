@@ -131,15 +131,17 @@ void MidiOutputEngine::sendCv(int trackIndex, float cv) {
         auto &outputState = _outputStates[outputIndex];
 
         if (output.takesNoteFromTrack(trackIndex)) {
-            outputState.note = clamp(60 + int(std::floor(cv * 12.f + 0.01f)), 0, 127);
+            outputState.note = clamp(60 + int(cv * 12.f + 0.01f), 0, 127);
         }
 
+        static constexpr float kCvToMidi = 127.f / 5.f;
+
         if (output.takesVelocityFromTrack(trackIndex)) {
-            outputState.velocity = clamp(int(std::floor(cv * (127.f / 5.f))), 0, 127);
+            outputState.velocity = clamp(int(cv * kCvToMidi), 0, 127);
         }
 
         if (output.takesControlFromTrack(trackIndex)) {
-            int8_t value = clamp(int(std::floor(cv * (127.f / 5.f))), 0, 127);
+            int8_t value = clamp(int(cv * kCvToMidi), 0, 127);
             if (value != outputState.control) {
                 outputState.control = value;
                 outputState.setRequest(OutputState::ControlChange);
