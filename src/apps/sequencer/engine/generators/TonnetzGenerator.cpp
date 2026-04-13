@@ -1,8 +1,6 @@
 #include "TonnetzGenerator.h"
 #include "ArpeggioModel.h"
 
-#include "model/Curve.h"
-
 #include "core/utils/Random.h"
 
 #include <cmath>
@@ -249,57 +247,12 @@ void TonnetzGenerator::update() {
         _stepData[i].slide = slideOn;
 
         // Write to sequence
-        if (_builder.isCurveBuilder()) {
-            // Curve mode: map melodic contour to CV modulation
-            // Note pitch → min/max voltage range, melodic motion → curve shapes
-            int noteRange = noteHigh - noteLow;
-            int noteNorm = (noteRange > 0) ? ((note - noteLow) * 255 / noteRange) : 127;
-            int minVal = clamp(noteNorm - 20, 0, 255);
-            int maxVal = clamp(noteNorm + 20, 0, 255);
-
-            // Shape from melodic direction and interval size
-            int shape;
-            int direction = note - prevNote;
-            if (i == 0) {
-                shape = Curve::RampUp;
-            } else if (slideOn) {
-                // Smooth transitions for conjunct motion
-                shape = (direction >= 0) ? Curve::SmoothUp : Curve::SmoothDown;
-            } else if (dist > 4) {
-                // Large leaps: dramatic shapes
-                shape = (direction > 0) ? Curve::ExpUp : Curve::ExpDown;
-            } else if (dist == 0) {
-                // Repeated note: sustained or pulsing
-                shape = rng.nextBinary() ? Curve::High : Curve::Bell;
-            } else {
-                // Normal steps: linear ramps following direction
-                shape = (direction > 0) ? Curve::RampUp : Curve::RampDown;
-            }
-
-            // Variation: complementary shape for texture
-            int varShape;
-            if (shape == Curve::RampUp || shape == Curve::ExpUp)
-                varShape = Curve::Triangle;
-            else if (shape == Curve::RampDown || shape == Curve::ExpDown)
-                varShape = Curve::Bell;
-            else
-                varShape = Curve::RampUp;
-
-            _builder.setShape(i, shape);
-            _builder.setShapeVariation(i, varShape);
-            _builder.setShapeVariationProbability(i, (dist > 2) ? 4 : 2);
-            _builder.setMin(i, gate ? minVal : 0);
-            _builder.setMax(i, gate ? maxVal : 0);
-            _builder.setCurveGate(i, gate ? 8 : 0);
-        } else {
-            // Note mode
-            _builder.setNote(i, note);
-            _builder.setGate(i, gate);
-            _builder.setSlide(i, slideOn);
-            _builder.setStepLength(i, slideOn ? 5 : 3);
-            _builder.setGateProbability(i, 7);
-            _builder.setCondition(i, condition);
-        }
+        _builder.setNote(i, note);
+        _builder.setGate(i, gate);
+        _builder.setSlide(i, slideOn);
+        _builder.setStepLength(i, slideOn ? 5 : 3);
+        _builder.setGateProbability(i, 7);
+        _builder.setCondition(i, condition);
 
         prevNote = note;
     }
