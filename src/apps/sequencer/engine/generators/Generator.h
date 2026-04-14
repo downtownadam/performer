@@ -16,6 +16,7 @@ public:
         InitLayer,
         Euclidean,
         Random,
+        Tonnetz,
         Last
     };
 
@@ -24,6 +25,7 @@ public:
         case Mode::InitLayer:   return "Init Layer";
         case Mode::Euclidean:   return "Euclidean";
         case Mode::Random:      return "Random";
+        case Mode::Tonnetz:     return "Tonnetz";
         case Mode::Last:        break;
         }
         return nullptr;
