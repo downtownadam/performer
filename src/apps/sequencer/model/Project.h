@@ -384,6 +384,16 @@ public:
     const CurveSequence &selectedCurveSequence() const { return curveSequence(_selectedTrackIndex, selectedPatternIndex()); }
           CurveSequence &selectedCurveSequence()       { return curveSequence(_selectedTrackIndex, selectedPatternIndex()); }
 
+    // shiftRegisterSequence
+
+    const ShiftRegisterSequence &shiftRegisterSequence(int trackIndex, int patternIndex) const { return _tracks[trackIndex].shiftRegisterTrack().sequence(patternIndex); }
+          ShiftRegisterSequence &shiftRegisterSequence(int trackIndex, int patternIndex)       { return _tracks[trackIndex].shiftRegisterTrack().sequence(patternIndex); }
+
+    // selectedShiftRegisterSequence
+
+    const ShiftRegisterSequence &selectedShiftRegisterSequence() const { return shiftRegisterSequence(_selectedTrackIndex, selectedPatternIndex()); }
+          ShiftRegisterSequence &selectedShiftRegisterSequence()       { return shiftRegisterSequence(_selectedTrackIndex, selectedPatternIndex()); }
+
     //----------------------------------------
     // Routing
     //----------------------------------------

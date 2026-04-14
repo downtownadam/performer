@@ -228,6 +228,9 @@ void TopPage::setSequencePage() {
     case Track::TrackMode::MidiCv:
         setMainPage(pages.track);
         break;
+    case Track::TrackMode::ShiftRegister:
+        setMainPage(pages.shiftRegisterSequence);
+        break;
     case Track::TrackMode::Last:
         break;
     }
@@ -245,6 +248,9 @@ void TopPage::setSequenceEditPage() {
         break;
     case Track::TrackMode::MidiCv:
         setMainPage(pages.track);
+        break;
+    case Track::TrackMode::ShiftRegister:
+        setMainPage(pages.shiftRegisterEdit);
         break;
     case Track::TrackMode::Last:
         break;

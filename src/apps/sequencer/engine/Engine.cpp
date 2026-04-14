@@ -391,6 +391,9 @@ void Engine::updateTrackSetups() {
             case Track::TrackMode::MidiCv:
                 trackEngine = trackContainer.create<MidiCvTrackEngine>(*this, _model, track, linkedTrackEngine);
                 break;
+            case Track::TrackMode::ShiftRegister:
+                trackEngine = trackContainer.create<ShiftRegisterTrackEngine>(*this, _model, track, linkedTrackEngine);
+                break;
             case Track::TrackMode::Last:
                 break;
             }

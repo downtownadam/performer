@@ -90,6 +90,9 @@ enum ProjectVersion {
     // changed MidiCvTrack::VoiceConfig to 8-bit value
     Version31 = 31,
 
+    // added ShiftRegister track mode, added Chaos/Density routing targets
+    Version32 = 32,
+
     // automatically derive latest version
     Last,
     Latest = Last - 1,

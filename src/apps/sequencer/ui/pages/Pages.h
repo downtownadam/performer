@@ -16,6 +16,8 @@
 #include "MonitorPage.h"
 #include "NoteSequenceEditPage.h"
 #include "NoteSequencePage.h"
+#include "ShiftRegisterEditPage.h"
+#include "ShiftRegisterSequencePage.h"
 #include "OverviewPage.h"
 #include "PatternPage.h"
 #include "PerformerPage.h"
@@ -48,6 +50,8 @@ struct Pages {
     CurveSequencePage curveSequence;
     NoteSequenceEditPage noteSequenceEdit;
     CurveSequenceEditPage curveSequenceEdit;
+    ShiftRegisterSequencePage shiftRegisterSequence;
+    ShiftRegisterEditPage shiftRegisterEdit;
     PatternPage pattern;
     PerformerPage performer;
     SongPage song;
@@ -89,6 +93,8 @@ struct Pages {
         curveSequence(manager, context),
         noteSequenceEdit(manager, context),
         curveSequenceEdit(manager, context),
+        shiftRegisterSequence(manager, context),
+        shiftRegisterEdit(manager, context),
         pattern(manager, context),
         performer(manager, context),
         song(manager, context),

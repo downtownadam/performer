@@ -83,6 +83,10 @@ void TrackPage::setTrack(Track &track) {
         _midiCvTrackListModel.setTrack(track.midiCvTrack());
         newListModel = &_midiCvTrackListModel;
         break;
+    case Track::TrackMode::ShiftRegister:
+        _shiftRegisterTrackListModel.setTrack(track.shiftRegisterTrack());
+        newListModel = &_shiftRegisterTrackListModel;
+        break;
     case Track::TrackMode::Last:
         ASSERT(false, "invalid track mode");
         break;

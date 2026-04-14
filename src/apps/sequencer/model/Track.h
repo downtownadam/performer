@@ -7,6 +7,7 @@
 #include "NoteTrack.h"
 #include "CurveTrack.h"
 #include "MidiCvTrack.h"
+#include "ShiftRegisterTrack.h"
 
 #include "core/Debug.h"
 #include "core/math/Math.h"
@@ -34,26 +35,29 @@ public:
         Note,
         Curve,
         MidiCv,
+        ShiftRegister,
         Last,
         Default = Note
     };
 
     static const char *trackModeName(TrackMode trackMode) {
         switch (trackMode) {
-        case TrackMode::Note:   return "Note";
-        case TrackMode::Curve:  return "Curve";
-        case TrackMode::MidiCv: return "MIDI/CV";
-        case TrackMode::Last:   break;
+        case TrackMode::Note:           return "Note";
+        case TrackMode::Curve:          return "Curve";
+        case TrackMode::MidiCv:         return "MIDI/CV";
+        case TrackMode::ShiftRegister:  return "Shift Reg";
+        case TrackMode::Last:           break;
         }
         return nullptr;
     }
 
     static uint8_t trackModeSerialize(TrackMode trackMode) {
         switch (trackMode) {
-        case TrackMode::Note:   return 0;
-        case TrackMode::Curve:  return 1;
-        case TrackMode::MidiCv: return 2;
-        case TrackMode::Last:   break;
+        case TrackMode::Note:           return 0;
+        case TrackMode::Curve:          return 1;
+        case TrackMode::MidiCv:         return 2;
+        case TrackMode::ShiftRegister:  return 3;
+        case TrackMode::Last:           break;
         }
         return 0;
     }
@@ -109,6 +113,11 @@ public:
     const MidiCvTrack &midiCvTrack() const { SANITIZE_TRACK_MODE(_trackMode, TrackMode::MidiCv); return *_track.midiCv; }
           MidiCvTrack &midiCvTrack()       { SANITIZE_TRACK_MODE(_trackMode, TrackMode::MidiCv); return *_track.midiCv; }
 
+    // shiftRegisterTrack
+
+    const ShiftRegisterTrack &shiftRegisterTrack() const { SANITIZE_TRACK_MODE(_trackMode, TrackMode::ShiftRegister); return *_track.shiftRegister; }
+          ShiftRegisterTrack &shiftRegisterTrack()       { SANITIZE_TRACK_MODE(_trackMode, TrackMode::ShiftRegister); return *_track.shiftRegister; }
+
     //----------------------------------------
     // Methods
     //----------------------------------------
@@ -155,11 +164,12 @@ private:
     TrackMode _trackMode;
     int8_t _linkTrack;
 
-    Container<NoteTrack, CurveTrack, MidiCvTrack> _container;
+    Container<NoteTrack, CurveTrack, MidiCvTrack, ShiftRegisterTrack> _container;
     union {
         NoteTrack *note;
         CurveTrack *curve;
         MidiCvTrack *midiCv;
+        ShiftRegisterTrack *shiftRegister;
     } _track;
 
     friend class Project;

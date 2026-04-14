@@ -43,6 +43,11 @@ void ClipBoard::copyCurveSequenceSteps(const CurveSequence &curveSequence, const
     curveSequenceSteps.selected = selectedSteps;
 }
 
+void ClipBoard::copyShiftRegisterSequence(const ShiftRegisterSequence &sequence) {
+    _type = Type::ShiftRegisterSequence;
+    _container.as<ShiftRegisterSequence>() = sequence;
+}
+
 void ClipBoard::copyPattern(int patternIndex) {
     _type = Type::Pattern;
     auto &pattern = _container.as<Pattern>();
@@ -55,6 +60,9 @@ void ClipBoard::copyPattern(int patternIndex) {
             break;
         case Track::TrackMode::Curve:
             pattern.sequences[trackIndex].data.curve = track.curveTrack().sequence(patternIndex);
+            break;
+        case Track::TrackMode::ShiftRegister:
+            pattern.sequences[trackIndex].data.shiftRegister = track.shiftRegisterTrack().sequence(patternIndex);
             break;
         default:
             break;
@@ -103,6 +111,13 @@ void ClipBoard::pasteCurveSequenceSteps(CurveSequence &curveSequence, const Sele
     }
 }
 
+void ClipBoard::pasteShiftRegisterSequence(ShiftRegisterSequence &sequence) const {
+    if (canPasteShiftRegisterSequence()) {
+        Model::WriteLock lock;
+        sequence = _container.as<ShiftRegisterSequence>();
+    }
+}
+
 void ClipBoard::pastePattern(int patternIndex) const {
     if (canPastePattern()) {
         Model::WriteLock lock;
@@ -116,6 +131,9 @@ void ClipBoard::pastePattern(int patternIndex) const {
                     break;
                 case Track::TrackMode::Curve:
                     track.curveTrack().sequence(patternIndex) = pattern.sequences[trackIndex].data.curve;
+                    break;
+                case Track::TrackMode::ShiftRegister:
+                    track.shiftRegisterTrack().sequence(patternIndex) = pattern.sequences[trackIndex].data.shiftRegister;
                     break;
                 default:
                     break;
@@ -149,6 +167,10 @@ bool ClipBoard::canPasteCurveSequence() const {
 
 bool ClipBoard::canPasteCurveSequenceSteps() const {
     return _type == Type::CurveSequenceSteps;
+}
+
+bool ClipBoard::canPasteShiftRegisterSequence() const {
+    return _type == Type::ShiftRegisterSequence;
 }
 
 bool ClipBoard::canPastePattern() const {

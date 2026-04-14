@@ -15,6 +15,7 @@ set(sources
     engine/MidiOutputEngine.cpp
     engine/NoteTrackEngine.cpp
     engine/RoutingEngine.cpp
+    engine/ShiftRegisterTrackEngine.cpp
     engine/SequenceState.cpp
     # engine/generators
     engine/generators/EuclideanGenerator.cpp
@@ -40,6 +41,8 @@ set(sources
     model/NoteSequence.cpp
     model/NoteTrack.cpp
     model/PlayState.cpp
+    model/ShiftRegisterSequence.cpp
+    model/ShiftRegisterTrack.cpp
     model/Project.cpp
     model/Routing.cpp
     model/Scale.cpp
@@ -84,6 +87,8 @@ set(sources
     ui/pages/NoteSequenceEditPage.cpp
     ui/pages/NoteSequencePage.cpp
     ui/pages/OverviewPage.cpp
+    ui/pages/ShiftRegisterEditPage.cpp
+    ui/pages/ShiftRegisterSequencePage.cpp
     ui/pages/PatternPage.cpp
     ui/pages/PerformerPage.cpp
     ui/pages/ProjectPage.cpp
